@@ -1,0 +1,423 @@
+oky <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝗭𝗦 𝗧𝗔𝗪𝗦𝗜𝗙 𝗣𝗥𝗜𝗠𝗘𝗨𝗠 𝗛𝗔𝗖𝗞</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght=500;700;900&family=Poppins:wght=400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background: #020617;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Logo Styling */
+        .tool-logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 50%;
+            margin: 10px auto;
+            display: block;
+            border: 2px solid #00f2fe;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+        }
+
+        /* --- Login Window (Premium & Unique Glowing Box) --- */
+        .login-box {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid #00f2fe;
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.3), inset 0 0 15px rgba(0, 242, 254, 0.2);
+            padding: 35px 25px;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+            z-index: 100;
+            margin-top: 20px;
+            animation: pulseBlue 3s infinite alternate;
+        }
+
+        @keyframes pulseBlue {
+            0% { box-shadow: 0 0 25px rgba(0, 242, 254, 0.3); border-color: #00f2fe; }
+            100% { box-shadow: 0 0 40px rgba(79, 172, 254, 0.6); border-color: #4facfe; }
+        }
+
+        /* Unique Glowing Input Box */
+        .unique-input-wrapper {
+            position: relative;
+            margin: 20px 0 20px 0;
+        }
+
+        .unique-input-wrapper input {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 2px solid transparent;
+            border-image: linear-gradient(45deg, #00f2fe, #9b51e0, #ff007f) 1;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-align: center;
+            outline: none;
+            animation: borderGlow 2s linear infinite;
+            box-shadow: inset 0 0 10px rgba(255,255,255,0.1);
+        }
+
+        @keyframes borderGlow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .btn-neon {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #00f2fe, #4facfe);
+            border: none;
+            border-radius: 12px;
+            color: #000;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 5px 20px rgba(0, 242, 254, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-neon:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 30px rgba(0, 242, 254, 0.7);
+        }
+
+        .error-msg {
+            color: #ff3838;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: none;
+            font-weight: 600;
+        }
+
+        /* --- Smooth Floating Overlay Tool (Premium Blue) --- */
+        .overlay-tool {
+            position: fixed;
+            top: 120px;
+            left: 20px;
+            width: 280px;
+            background: rgba(10, 25, 47, 0.9);
+            border: 2px solid #4facfe;
+            box-shadow: 0 0 25px rgba(79, 172, 254, 0.5), inset 0 0 15px rgba(79, 172, 254, 0.2);
+            border-radius: 20px;
+            padding: 20px 15px;
+            text-align: center;
+            z-index: 10000;
+            cursor: move;
+            display: none;
+            touch-action: none;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Chokchoke Unique Title */
+        .chokchoke-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #00f2fe, #ffffff, #00ff88);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineText 3s linear infinite;
+            margin: 10px 0 15px 0;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes shineText {
+            0% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+            100% { background-position: 0% center; }
+        }
+
+        /* Unique Color Time Box */
+        .time-box {
+            font-family: 'Orbitron', sans-serif;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 8px;
+            border-radius: 10px;
+            border: 1px solid rgba(79, 172, 254, 0.4);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #00ffcc;
+            text-shadow: 0 0 10px rgba(0, 255, 204, 0.6);
+            margin-bottom: 12px;
+        }
+
+        /* Prediction Area with Animation */
+        .prediction-screen {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px dashed #4facfe;
+            min-height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .predict-anim {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            animation: pulseGhost 1.5s infinite alternate;
+        }
+
+        @keyframes pulseGhost {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            100% { transform: scale(1.05); opacity: 1; }
+        }
+
+        .color-big { color: #00ff66; text-shadow: 0 0 15px rgba(0, 255, 102, 0.7); }
+        .color-small { color: #ff3333; text-shadow: 0 0 15px rgba(255, 51, 51, 0.7); }
+
+        /* Hidden Action Button */
+        .btn-hide {
+            width: 100%;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #94a3b8;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-hide:hover {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border-color: #ef4444;
+        }
+
+        /* --- Floating Launcher Icon (Shown when Hidden) --- */
+        .floating-launcher {
+            position: fixed;
+            top: 40%;
+            right: 10px;
+            background: linear-gradient(135deg, #00f2fe, #4facfe);
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.6);
+            color: #000;
+            padding: 10px 15px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            z-index: 10001;
+            cursor: pointer;
+            display: none;
+            animation: bounceWidget 2s infinite alternate;
+        }
+
+        @keyframes bounceWidget {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+
+        /* --- Fullscreen Game Iframe --- */
+        .game-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            border: none;
+            z-index: 1;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <iframe id="gameFrame" class="game-background" src=""></iframe>
+
+    <div class="login-box" id="loginPanel">
+        <h2 class="chokchoke-title" style="font-size: 1.4rem;">𝗭𝗦 𝗧𝗔𝗪𝗦𝗜𝗙 𝗣𝗥𝗜𝗠𝗘𝗨𝗠 𝗛𝗔𝗖𝗞</h2>
+        <img src="https://i.ibb.co/C5SpqcVV/image.png" alt="Logo" class="tool-logo">
+        <div class="unique-input-wrapper">
+            <input type="password" id="passCode" placeholder="ENTER PASS" maxlength="8">
+        </div>
+        <button class="btn-neon" onclick="checkAccess()">Access Hack Server</button>
+        <p class="error-msg" id="errText">❌ INVALID SECURITY ACCESS CODE</p>
+    </div>
+
+    <div class="overlay-tool" id="predictionTool">
+        <div class="chokchoke-title">𝗭𝗦 𝗧𝗔𝗪𝗦𝗜𝗙 𝗣𝗥𝗜𝗠𝗘𝗨𝗠 𝗛𝗔𝗖𝗞</div>
+        <img src="https://i.ibb.co/C5SpqcVV/image.png" alt="Logo" class="tool-logo" style="width: 60px; height: 60px; margin-bottom: 10px;">
+        
+        <div class="time-box" id="syncTimer">TIME: 30s</div>
+        
+        <div class="prediction-screen">
+            <div id="predictOutput" class="predict-anim color-big">WAITING NEXT...</div>
+        </div>
+        
+        <button class="btn-hide" onclick="minimizeTool()">HIDDEN BOX</button>
+    </div>
+
+    <div class="floating-launcher" id="launcherWidget" onclick="restoreTool()">
+        SHOW TOOL
+    </div>
+
+    <script>
+        const TARGET_PASS = "tawsif00";
+        const GAME_URL = "https://dkwin40.com/#/register?invitationCode=9242522022123";
+
+        // Login & Direct Game Entry Trigger
+        function checkAccess() {
+            const inputVal = document.getElementById("passCode").value;
+            const errText = document.getElementById("errText");
+            
+            if (inputVal === TARGET_PASS) {
+                document.getElementById("loginPanel").style.display = "none";
+                
+                const gameFrame = document.getElementById("gameFrame");
+                gameFrame.src = GAME_URL;
+                gameFrame.style.display = "block";
+                
+                document.getElementById("predictionTool").style.display = "block";
+                
+                calculateServerPrediction();
+                startPhoneSyncTimer();
+            } else {
+                errText.style.display = "block";
+                document.getElementById("passCode").value = "";
+            }
+        }
+
+        // Real-time Phone Seconds Synchronization Timer (30s Loop)
+        let lastLoggedSecond = -1;
+        function startPhoneSyncTimer() {
+            setInterval(() => {
+                const now = new Date();
+                const currentSeconds = now.getSeconds();
+                
+                let countdownValue = 30 - (currentSeconds % 30);
+                if (countdownValue === 30) countdownValue = 0;
+                
+                document.getElementById("syncTimer").innerText = `TIME: ${countdownValue}s`;
+
+                if (currentSeconds !== lastLoggedSecond) {
+                    lastLoggedSecond = currentSeconds;
+                    
+                    if (currentSeconds % 30 === 0) {
+                        calculateServerPrediction();
+                    }
+                }
+            }, 200);
+        }
+
+        // Mathematical Prediction Logic Core
+        function calculateServerPrediction() {
+            const output = document.getElementById("predictOutput");
+            const seed = Math.floor(Math.random() * 2);
+
+            if (seed === 0) {
+                const bigNumbers = [5, 6, 7, 8, 9];
+                const selectedNum = bigNumbers[Math.floor(Math.random() * bigNumbers.length)];
+                
+                output.innerText = `BIG [ ${selectedNum} ]`;
+                output.className = "predict-anim color-big";
+            } else {
+                const smallNumbers = [0, 1, 2, 3, 4];
+                const selectedNum = smallNumbers[Math.floor(Math.random() * smallNumbers.length)];
+                
+                output.innerText = `SMALL [ ${selectedNum} ]`;
+                output.className = "predict-anim color-small";
+            }
+        }
+
+        // Minimize / Hidden Box Feature Logic
+        function minimizeTool() {
+            document.getElementById("predictionTool").style.display = "none";
+            document.getElementById("launcherWidget").style.display = "block";
+        }
+
+        // Restore / Show Back Panel Logic
+        function restoreTool() {
+            document.getElementById("launcherWidget").style.display = "none";
+            document.getElementById("predictionTool").style.display = "block";
+        }
+
+        // --- Drag & Drop Smooth Overlay Movement Controller Code ---
+        const toolEl = document.getElementById("predictionTool");
+        let isDragging = false;
+        let currentX, currentY, initialX, initialY;
+        let xOffset = 0, yOffset = 0;
+
+        toolEl.addEventListener("touchstart", dragStart, {passive: false});
+        toolEl.addEventListener("touchend", dragEnd, {passive: false});
+        toolEl.addEventListener("touchmove", drag, {passive: false});
+        toolEl.addEventListener("mousedown", dragStart);
+        document.addEventListener("mouseup", dragEnd);
+        document.addEventListener("mousemove", drag);
+
+        function dragStart(e) {
+            if (e.target.tagName === 'BUTTON') return;
+            
+            if (e.type === "touchstart") {
+                initialX = e.touches[0].clientX - xOffset;
+                initialY = e.touches[0].clientY - yOffset;
+            } else {
+                initialX = e.clientX - xOffset;
+                initialY = e.clientY - yOffset;
+            }
+            isDragging = true;
+        }
+
+        function dragEnd() {
+            initialX = currentX;
+            initialY = currentY;
+            isDragging = false;
+        }
+
+        function drag(e) {
+            if (!isDragging) return;
+            e.preventDefault();
+
+            if (e.type === "touchmove") {
+                currentX = e.touches[0].clientX - initialX;
+                currentY = e.touches[0].clientY - initialY;
+            } else {
+                currentX = e.clientX - initialX;
+                currentY = e.clientY - initialY;
+            }
+
+            xOffset = currentX;
+            yOffset = currentY;
+
+            setTranslate(currentX, currentY, toolEl);
+        }
+
+        function setTranslate(xPos, yPos, el) {
+            el.style.transform = `translate3d(${xPos}px, ${yPos}px, 0)`;
+        }
+    </script>
+</body>
+</html>
